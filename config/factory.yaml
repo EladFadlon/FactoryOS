@@ -60,8 +60,10 @@ materials:
   - { id: solder_paste, unit: gram,   reorder_point: 500,   stock: 2000 }
 
 # --- Products ----------------------------------------------------------------
+# Material cost per board is not stored: it is computed from the BOM and supplier prices.
 products:
   dev_board:
+    price_ils: 60            # customer price per board
     bom: { pcb_devboard: 1, mcu: 1, passives: 120, connector: 3, solder_paste: 4 }
     route:
       - { machine: paste_printer,   minutes: 2 }
@@ -70,6 +72,7 @@ products:
       - { machine: aoi,             minutes: 2 }
       - { machine: functional_test, minutes: 4 }
   sensor_module:
+    price_ils: 65            # customer price per board
     bom: { pcb_sensor: 1, mcu: 1, sensor_ic: 1, passives: 40, connector: 1, solder_paste: 2 }
     route:
       - { machine: paste_printer,   minutes: 2 }
@@ -78,6 +81,7 @@ products:
       - { machine: aoi,             minutes: 1 }
       - { machine: functional_test, minutes: 3 }
   power_supply:
+    price_ils: 55            # customer price per board
     bom: { pcb_psu: 1, power_ic: 2, passives: 60, connector: 2, solder_paste: 5 }
     route:
       - { machine: paste_printer,   minutes: 2 }
@@ -85,6 +89,11 @@ products:
       - { machine: reflow_oven,     minutes: 6 }
       - { machine: aoi,             minutes: 2 }
       - { machine: functional_test, minutes: 6 }
+
+# --- Late-delivery penalties -------------------------------------------------
+penalties:
+  late_pct_per_day: 2       # % of order value deducted per day late
+  late_cap_pct: 20          # the penalty never exceeds this % of order value
 
 # --- Suppliers ---------------------------------------------------------------
 suppliers:
