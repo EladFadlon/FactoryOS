@@ -1,0 +1,27 @@
+.stack {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* On narrow screens the schematic keeps a readable size and scrolls sideways. */
+.schematicScroll {
+  padding: var(--space-3);
+  overflow-x: auto;
+}
+
+.lowerRow {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.feedLink {
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 1180px) {
+  .lowerRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

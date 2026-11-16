@@ -1,0 +1,35 @@
+.good {
+  --tone-color: var(--color-working);
+  --tone-soft: var(--color-working-soft);
+}
+
+.warning {
+  --tone-color: var(--color-waiting);
+  --tone-soft: var(--color-waiting-soft);
+}
+
+.bad {
+  --tone-color: var(--color-down);
+  --tone-soft: var(--color-down-soft);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px var(--space-2);
+  font: var(--font-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--tone-color);
+  background: var(--tone-soft);
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone-color);
+}

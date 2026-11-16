@@ -1,0 +1,8 @@
+.board {
+  fill: var(--color-accent);
+}
+
+.part {
+  fill: var(--color-on-accent);
+  opacity: 0.85;
+}

@@ -1,0 +1,11 @@
+.tag {
+  display: inline-block;
+  padding: 2px var(--space-2);
+  font: var(--font-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-on-inverse);
+  background: var(--color-inverse);
+  border-radius: var(--radius);
+  white-space: nowrap;
+}

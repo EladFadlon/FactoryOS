@@ -1,0 +1,37 @@
+[
+  {
+    "id": "dec-105",
+    "time": { "day": 4, "minute": 205 },
+    "agent": "maintenance",
+    "summary": "Booked a 45-minute calibration of reflow-1 right after order ORD-17.",
+    "reason": "The oven has drifted 2.1 °C above its 245 °C target, and every degree adds about 1% AOI defects. Calibrating between two orders costs less than the boards it would scrap."
+  },
+  {
+    "id": "dec-104",
+    "time": { "day": 4, "minute": 178 },
+    "agent": "procurement",
+    "summary": "Ordered 500 MCU chips from chipdist for 9,000 ₪.",
+    "reason": "After reservations for open orders, MCU stock will fall below the reorder point of 100. There is no rush, so the cheap supplier (18 ₪ per chip, 10 days) is enough."
+  },
+  {
+    "id": "dec-103",
+    "time": { "day": 4, "minute": 130 },
+    "agent": "planning",
+    "summary": "Moved ORD-19 (sensor modules) ahead of ORD-18 (power supplies) on the pick & place machines.",
+    "reason": "ORD-19 is due on Day 5 and ORD-18 only on Day 7. Swapping them keeps both on time."
+  },
+  {
+    "id": "dec-102",
+    "time": { "day": 4, "minute": 62 },
+    "agent": "orders",
+    "summary": "Accepted ORD-21: 150 power supplies, due Day 8, worth 8,250 ₪.",
+    "reason": "The line has free capacity on Days 6 and 7 and all materials are in stock."
+  },
+  {
+    "id": "dec-101",
+    "time": { "day": 4, "minute": 20 },
+    "agent": "supervisor",
+    "summary": "Sided with Planning over Procurement: ORD-17 keeps its slot on the line.",
+    "reason": "Procurement wanted to wait for the cheap MCU delivery. A late penalty of 2% per day costs more than buying the 60 missing chips from the broker."
+  }
+]

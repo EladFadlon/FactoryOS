@@ -1,0 +1,24 @@
+.panel {
+  min-width: 0; /* lets a panel shrink inside a grid instead of overflowing */
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.titleBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: var(--border);
+}
+
+.title {
+  font: var(--font-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}

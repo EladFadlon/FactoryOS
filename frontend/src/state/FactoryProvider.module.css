@@ -1,0 +1,6 @@
+.message {
+  margin: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}

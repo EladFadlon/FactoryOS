@@ -1,0 +1,29 @@
+.figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.title {
+  font: var(--font-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.caption {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.chart {
+  width: 100%;
+  height: 168px; /* plot area plus the band with the time labels */
+  font-family: var(--font-mono);
+}

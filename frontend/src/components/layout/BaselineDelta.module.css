@@ -1,0 +1,33 @@
+.delta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.good,
+.bad {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.good {
+  color: var(--color-working);
+}
+
+.bad {
+  color: var(--color-down);
+}
+
+.arrow {
+  width: 14px;
+  height: 14px;
+}
+
+.caption {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}

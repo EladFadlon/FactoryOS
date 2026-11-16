@@ -1,0 +1,6 @@
+{
+  "onTimePct": 91,
+  "profitTodayIls": 4280,
+  "scrapRatePct": 2.4,
+  "vsBaselinePct": { "onTime": 12, "profitToday": 8, "scrapRate": -20 }
+}

@@ -1,0 +1,135 @@
+[
+  {
+    "stationId": "printer-1",
+    "samples": [
+      { "minute": 15, "utilizationPct": 83, "queueLength": 0 },
+      { "minute": 30, "utilizationPct": 81, "queueLength": 0 },
+      { "minute": 45, "utilizationPct": 86, "queueLength": 1 },
+      { "minute": 60, "utilizationPct": 84, "queueLength": 1 },
+      { "minute": 75, "utilizationPct": 77, "queueLength": 0 },
+      { "minute": 90, "utilizationPct": 82, "queueLength": 0 },
+      { "minute": 105, "utilizationPct": 78, "queueLength": 1 },
+      { "minute": 120, "utilizationPct": 83, "queueLength": 0 },
+      { "minute": 135, "utilizationPct": 86, "queueLength": 1 },
+      { "minute": 150, "utilizationPct": 81, "queueLength": 0 },
+      { "minute": 165, "utilizationPct": 78, "queueLength": 0 },
+      { "minute": 180, "utilizationPct": 87, "queueLength": 0 },
+      { "minute": 195, "utilizationPct": 85, "queueLength": 0 },
+      { "minute": 210, "utilizationPct": 79, "queueLength": 1 }
+    ]
+  },
+  {
+    "stationId": "pnp-1",
+    "samples": [
+      { "minute": 15, "utilizationPct": 95, "queueLength": 0 },
+      { "minute": 30, "utilizationPct": 90, "queueLength": 0 },
+      { "minute": 45, "utilizationPct": 92, "queueLength": 2 },
+      { "minute": 60, "utilizationPct": 98, "queueLength": 3 },
+      { "minute": 75, "utilizationPct": 95, "queueLength": 2 },
+      { "minute": 90, "utilizationPct": 98, "queueLength": 2 },
+      { "minute": 105, "utilizationPct": 93, "queueLength": 2 },
+      { "minute": 120, "utilizationPct": 94, "queueLength": 3 },
+      { "minute": 135, "utilizationPct": 90, "queueLength": 3 },
+      { "minute": 150, "utilizationPct": 90, "queueLength": 5 },
+      { "minute": 165, "utilizationPct": 95, "queueLength": 5 },
+      { "minute": 180, "utilizationPct": 96, "queueLength": 6 },
+      { "minute": 195, "utilizationPct": 92, "queueLength": 7 },
+      { "minute": 210, "utilizationPct": 96, "queueLength": 6 }
+    ]
+  },
+  {
+    "stationId": "pnp-2",
+    "samples": [
+      { "minute": 15, "utilizationPct": 96, "queueLength": 1 },
+      { "minute": 30, "utilizationPct": 90, "queueLength": 0 },
+      { "minute": 45, "utilizationPct": 96, "queueLength": 1 },
+      { "minute": 60, "utilizationPct": 87, "queueLength": 2 },
+      { "minute": 75, "utilizationPct": 86, "queueLength": 1 },
+      { "minute": 90, "utilizationPct": 85, "queueLength": 4 },
+      { "minute": 105, "utilizationPct": 89, "queueLength": 3 },
+      { "minute": 120, "utilizationPct": 91, "queueLength": 4 },
+      { "minute": 135, "utilizationPct": 92, "queueLength": 3 },
+      { "minute": 150, "utilizationPct": 96, "queueLength": 4 },
+      { "minute": 165, "utilizationPct": 86, "queueLength": 3 },
+      { "minute": 180, "utilizationPct": 94, "queueLength": 5 },
+      { "minute": 195, "utilizationPct": 96, "queueLength": 4 },
+      { "minute": 210, "utilizationPct": 88, "queueLength": 5 }
+    ]
+  },
+  {
+    "stationId": "reflow-1",
+    "samples": [
+      { "minute": 15, "utilizationPct": 66, "queueLength": 0 },
+      { "minute": 30, "utilizationPct": 68, "queueLength": 0 },
+      { "minute": 45, "utilizationPct": 76, "queueLength": 1 },
+      { "minute": 60, "utilizationPct": 73, "queueLength": 0 },
+      { "minute": 75, "utilizationPct": 78, "queueLength": 2 },
+      { "minute": 90, "utilizationPct": 76, "queueLength": 0 },
+      { "minute": 105, "utilizationPct": 68, "queueLength": 2 },
+      { "minute": 120, "utilizationPct": 70, "queueLength": 2 },
+      { "minute": 135, "utilizationPct": 66, "queueLength": 1 },
+      { "minute": 150, "utilizationPct": 62, "queueLength": 1 },
+      { "minute": 165, "utilizationPct": 73, "queueLength": 1 },
+      { "minute": 180, "utilizationPct": 66, "queueLength": 2 },
+      { "minute": 195, "utilizationPct": 75, "queueLength": 1 },
+      { "minute": 210, "utilizationPct": 77, "queueLength": 2 }
+    ]
+  },
+  {
+    "stationId": "aoi-1",
+    "samples": [
+      { "minute": 15, "utilizationPct": 59, "queueLength": 0 },
+      { "minute": 30, "utilizationPct": 63, "queueLength": 0 },
+      { "minute": 45, "utilizationPct": 54, "queueLength": 0 },
+      { "minute": 60, "utilizationPct": 62, "queueLength": 0 },
+      { "minute": 75, "utilizationPct": 55, "queueLength": 1 },
+      { "minute": 90, "utilizationPct": 51, "queueLength": 1 },
+      { "minute": 105, "utilizationPct": 63, "queueLength": 0 },
+      { "minute": 120, "utilizationPct": 55, "queueLength": 0 },
+      { "minute": 135, "utilizationPct": 49, "queueLength": 0 },
+      { "minute": 150, "utilizationPct": 61, "queueLength": 0 },
+      { "minute": 165, "utilizationPct": 59, "queueLength": 0 },
+      { "minute": 180, "utilizationPct": 63, "queueLength": 2 },
+      { "minute": 195, "utilizationPct": 64, "queueLength": 1 },
+      { "minute": 210, "utilizationPct": 52, "queueLength": 1 }
+    ]
+  },
+  {
+    "stationId": "test-1",
+    "samples": [
+      { "minute": 15, "utilizationPct": 62, "queueLength": 0 },
+      { "minute": 30, "utilizationPct": 62, "queueLength": 1 },
+      { "minute": 45, "utilizationPct": 68, "queueLength": 0 },
+      { "minute": 60, "utilizationPct": 64, "queueLength": 0 },
+      { "minute": 75, "utilizationPct": 65, "queueLength": 0 },
+      { "minute": 90, "utilizationPct": 66, "queueLength": 0 },
+      { "minute": 105, "utilizationPct": 66, "queueLength": 1 },
+      { "minute": 120, "utilizationPct": 70, "queueLength": 0 },
+      { "minute": 135, "utilizationPct": 65, "queueLength": 0 },
+      { "minute": 150, "utilizationPct": 64, "queueLength": 2 },
+      { "minute": 165, "utilizationPct": 73, "queueLength": 1 },
+      { "minute": 180, "utilizationPct": 64, "queueLength": 1 },
+      { "minute": 195, "utilizationPct": 67, "queueLength": 1 },
+      { "minute": 210, "utilizationPct": 69, "queueLength": 2 }
+    ]
+  },
+  {
+    "stationId": "rework-1",
+    "samples": [
+      { "minute": 15, "utilizationPct": 0, "queueLength": 0 },
+      { "minute": 30, "utilizationPct": 0, "queueLength": 0 },
+      { "minute": 45, "utilizationPct": 27, "queueLength": 1 },
+      { "minute": 60, "utilizationPct": 0, "queueLength": 0 },
+      { "minute": 75, "utilizationPct": 13, "queueLength": 0 },
+      { "minute": 90, "utilizationPct": 0, "queueLength": 0 },
+      { "minute": 105, "utilizationPct": 0, "queueLength": 0 },
+      { "minute": 120, "utilizationPct": 40, "queueLength": 1 },
+      { "minute": 135, "utilizationPct": 20, "queueLength": 0 },
+      { "minute": 150, "utilizationPct": 0, "queueLength": 0 },
+      { "minute": 165, "utilizationPct": 0, "queueLength": 0 },
+      { "minute": 180, "utilizationPct": 33, "queueLength": 1 },
+      { "minute": 195, "utilizationPct": 13, "queueLength": 0 },
+      { "minute": 210, "utilizationPct": 20, "queueLength": 0 }
+    ]
+  }
+]

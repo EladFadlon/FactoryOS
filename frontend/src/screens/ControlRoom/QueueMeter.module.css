@@ -1,0 +1,7 @@
+.empty {
+  fill: var(--color-border);
+}
+
+.filled {
+  fill: var(--color-text);
+}

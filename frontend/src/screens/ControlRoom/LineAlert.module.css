@@ -1,0 +1,32 @@
+.alert {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid;
+  animation: alert-in 300ms ease;
+}
+
+.stopped {
+  color: var(--color-down-strong);
+  background: var(--color-down-soft);
+  border-color: var(--color-down);
+}
+
+.reduced {
+  color: var(--color-waiting);
+  background: var(--color-waiting-soft);
+  border-color: var(--color-waiting);
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+@keyframes alert-in {
+  from {
+    opacity: 0;
+  }
+}
