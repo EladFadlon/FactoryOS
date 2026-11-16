@@ -1,6 +1,7 @@
 import { Area, AreaChart, CartesianGrid, ReferenceDot, Tooltip, XAxis, YAxis } from 'recharts';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { formatShiftMinute, SHIFT_MINUTES } from '../../lib/simTime';
+import { AXIS_TEXT, GRID_COLOR, POINT_LABEL_TEXT, SERIES_COLOR, SURFACE_COLOR } from './chartStyle';
 import styles from './TrendChart.module.css';
 import { TrendTooltip } from './TrendTooltip';
 
@@ -25,9 +26,6 @@ interface TrendChartProps {
 
 /** The horizontal axis always shows the whole 8-hour shift, with a tick every 2 hours. */
 const SHIFT_TICKS = [0, 120, 240, 360, 480];
-const AXIS_TEXT = { fontSize: 11, fill: 'var(--color-text-muted)' };
-const SERIES_COLOR = 'var(--color-chart-series)';
-const SURFACE_COLOR = 'var(--color-surface)';
 
 /**
  * A small line chart of one number during today's shift.
@@ -50,7 +48,7 @@ export function TrendChart({ title, caption, points, maxValue, formatValue, shap
         data={points}
         margin={{ top: 10, right: 16, bottom: 0, left: 0 }}
       >
-        <CartesianGrid vertical={false} stroke="var(--color-chart-grid)" />
+        <CartesianGrid vertical={false} stroke={GRID_COLOR} />
         <XAxis
           dataKey="minute"
           type="number"
@@ -59,7 +57,7 @@ export function TrendChart({ title, caption, points, maxValue, formatValue, shap
           tickFormatter={formatShiftMinute}
           tick={AXIS_TEXT}
           tickLine={false}
-          axisLine={{ stroke: 'var(--color-chart-grid)' }}
+          axisLine={{ stroke: GRID_COLOR }}
         />
         <YAxis
           domain={[0, maxValue]}
@@ -104,13 +102,7 @@ export function TrendChart({ title, caption, points, maxValue, formatValue, shap
             fill={SERIES_COLOR}
             stroke={SURFACE_COLOR}
             strokeWidth={2}
-            label={{
-              value: formatValue(latest.value),
-              position: 'right',
-              offset: 8,
-              fontSize: 12,
-              fill: 'var(--color-text)',
-            }}
+            label={{ value: formatValue(latest.value), position: 'right', offset: 8, ...POINT_LABEL_TEXT }}
           />
         )}
       </AreaChart>

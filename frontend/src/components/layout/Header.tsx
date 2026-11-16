@@ -4,7 +4,7 @@ import { useViewOnly } from '../../hooks/useViewOnly';
 import { formatIls } from '../../lib/format';
 import { formatSimTime } from '../../lib/simTime';
 import { useFactory } from '../../state/factoryContext';
-import { BaselineDelta } from './BaselineDelta';
+import { BaselineDelta } from '../ui/BaselineDelta';
 import styles from './Header.module.css';
 import { Readout } from './Readout';
 import { ShiftProgress } from './ShiftProgress';

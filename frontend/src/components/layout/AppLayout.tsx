@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router';
+import { AskFactory } from '../../features/ask/AskFactory';
 import styles from './AppLayout.module.css';
 import { Header } from './Header';
 import { Sidebar } from './Sidebar';
@@ -14,6 +15,7 @@ export function AppLayout() {
           <Outlet />
         </main>
       </div>
+      <AskFactory />
     </div>
   );
 }

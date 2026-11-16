@@ -7,8 +7,10 @@
  * parameters and return types stay, so no component needs to change.
  */
 import { addMinutes } from '../lib/simTime';
+import chatAnswersJson from '../mock/chatAnswers.json';
 import clockJson from '../mock/clock.json';
 import crisesJson from '../mock/crises.json';
+import dailyKpisJson from '../mock/dailyKpis.json';
 import decisionsJson from '../mock/decisions.json';
 import kpiSummaryJson from '../mock/kpiSummary.json';
 import materialsJson from '../mock/materials.json';
@@ -19,8 +21,10 @@ import stationsJson from '../mock/stations.json';
 import type {
   ApprovalAnswer,
   ApprovalResult,
+  ChatAnswer,
   CrisisEffect,
   CrisisKind,
+  DailyKpi,
   Decision,
   KpiSummary,
   MaterialStock,
@@ -82,6 +86,11 @@ export function getKpiSummary(): Promise<KpiSummary> {
   return respond(kpiSummaryJson);
 }
 
+/** Profit per day since the start of the run, oldest first. The last entry is today so far. */
+export function getDailyKpis(): Promise<DailyKpi[]> {
+  return respond(dailyKpisJson);
+}
+
 /** Open customer orders. */
 export function getOrders(): Promise<Order[]> {
   return respond(ordersJson as Order[]);
@@ -131,4 +140,21 @@ export function triggerCrisis(kind: CrisisKind): Promise<CrisisEffect> {
  */
 export function answerApproval(purchaseId: string, answer: ApprovalAnswer): Promise<ApprovalResult> {
   return respond({ purchaseId, status: answer === 'approve' ? 'in_transit' : 'rejected' });
+}
+
+const CHAT_FALLBACK =
+  'This is a demo with prepared answers, so for now I can only answer the example questions. ' +
+  'Later this chat will answer from what really happened in the simulation.';
+
+/**
+ * Asks the factory a question in plain language.
+ * Mock mode: a prepared answer when the question contains the keywords of one
+ * of the entries in mock/chatAnswers.json, and a polite "cannot answer" otherwise.
+ */
+export function askFactory(question: string): Promise<ChatAnswer> {
+  const lowerCaseQuestion = question.toLowerCase();
+  const match = chatAnswersJson.find((entry) =>
+    entry.keywords.every((keyword) => lowerCaseQuestion.includes(keyword)),
+  );
+  return respond(match ? { text: match.answer, understood: true } : { text: CHAT_FALLBACK, understood: false });
 }

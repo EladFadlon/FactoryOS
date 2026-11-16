@@ -17,7 +17,7 @@
     },
     "agent": "procurement",
     "summary": "Ordered 500 MCU chips from chipdist for 9,000 ₪.",
-    "reason": "After reservations for open orders, MCU stock will fall below the reorder point of 100. There is no rush, so the cheap supplier (18 ₪ per chip, 10 days) is enough."
+    "reason": "Every MCU chip in stock is already reserved for open orders, so free stock is far below the reorder point of 100. The new chips are for later orders, so the cheap supplier (18 ₪ per chip, 10 days) is enough."
   },
   {
     "id": "dec-103",
@@ -47,7 +47,7 @@
     },
     "agent": "supervisor",
     "summary": "Sided with Planning over Procurement: ORD-17 keeps its slot on the line.",
-    "reason": "Procurement wanted to wait for the cheap MCU delivery. A late penalty of 2% per day costs more than buying the 60 missing chips from the broker."
+    "reason": "Procurement wanted to wait 10 days for the cheap MCU delivery. That would cost the full 20% late penalty, 1,440 ₪. The 24 missing chips cost only 888 ₪ more at the broker."
   },
   {
     "id": "dec-100",
@@ -57,7 +57,7 @@
     },
     "agent": "orders",
     "summary": "Told the customer that ORD-17 will ship late.",
-    "reason": "The pnp-2 stop cost about two hours on the due day. An honest new date is better than a silent miss."
+    "reason": "The pnp-2 stop cost about two hours on the due day, and the last 24 boards are waiting for MCU chips. An honest new date is better than a silent miss."
   },
   {
     "id": "dec-099",

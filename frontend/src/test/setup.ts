@@ -29,3 +29,8 @@ window.ResizeObserver = class {
     // see observe()
   }
 };
+
+// jsdom cannot scroll. The chat scrolls to its newest message.
+Element.prototype.scrollIntoView = function scrollIntoView(): void {
+  // nothing to scroll: jsdom does not lay out the page
+};

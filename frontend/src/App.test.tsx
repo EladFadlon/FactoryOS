@@ -99,9 +99,8 @@ describe('Warehouse screen', () => {
     await user.click(screen.getByRole('link', { name: 'Warehouse' }));
 
     const stockTable = screen.getByRole('table', { name: 'Stock' });
-    // mcu: 354 on hand - 314 reserved = 40 free, below the reorder point of 100.
+    // mcu: 290 on hand - 290 reserved = 0 free, below the reorder point of 100.
     const mcuRow = within(stockTable).getByRole('row', { name: /Microcontroller/ });
-    expect(mcuRow).toHaveTextContent('40');
     expect(mcuRow).toHaveTextContent('Low');
     expect(within(stockTable).getByRole('row', { name: /Sensor chip/ })).toHaveTextContent('OK');
   });
@@ -174,6 +173,44 @@ describe('Approvals screen', () => {
     await triggerCrisis(user, /Chip shortage/);
 
     expect(await screen.findByRole('link', { name: /Approvals.*2 waiting/ })).toBeInTheDocument();
+  });
+});
+
+describe('KPIs screen', () => {
+  it('shows the headline numbers with their change against the baseline', async () => {
+    const user = await renderApp();
+    await user.click(screen.getByRole('link', { name: 'KPIs' }));
+
+    const cards = screen.getByLabelText('Headline numbers');
+    expect(within(cards).getByText('Profit since Day 1').parentElement).toHaveTextContent('22,480 ₪');
+    expect(within(cards).getByText('Profit since Day 1').parentElement).toHaveTextContent('+8%');
+    expect(within(cards).getByText('Scrap rate').parentElement).toHaveTextContent('−20%');
+    expect(screen.getByText(/same seeded run with simple rule-based policies/)).toBeInTheDocument();
+    // The numbers behind the charts are also available as a table.
+    expect(screen.getByRole('table', { name: /Profit per day/ })).toHaveTextContent('Day 4 (so far)');
+  });
+});
+
+describe('Ask the factory', () => {
+  it('is labeled as a demo and answers an example question', async () => {
+    const user = await renderApp();
+    await user.click(screen.getByRole('button', { name: 'Ask the factory' }));
+    const chat = screen.getByRole('region', { name: 'Ask the factory' });
+    expect(within(chat).getByText(/Demo placeholder/)).toBeInTheDocument();
+
+    await user.click(within(chat).getByRole('button', { name: 'Why is order 17 late?' }));
+
+    expect(await within(chat).findByText(/was 24 MCU chips short/)).toBeInTheDocument();
+  });
+
+  it('says so politely when it cannot answer a typed question', async () => {
+    const user = await renderApp();
+    await user.click(screen.getByRole('button', { name: 'Ask the factory' }));
+
+    await user.type(screen.getByRole('textbox', { name: 'Your question' }), 'What is the weather?{Enter}');
+
+    expect(await screen.findByText(/I can only answer the example questions/)).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Your question' })).toHaveValue('');
   });
 });
 

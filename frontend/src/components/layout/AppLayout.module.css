@@ -7,6 +7,7 @@
 .main {
   max-width: var(--content-max-width);
   padding: var(--space-5);
+  padding-bottom: 88px; /* room for the "Ask the factory" button in the corner */
 }
 
 @media (max-width: 900px) {

@@ -56,8 +56,8 @@
     "decisions": [
       {
         "agent": "planning",
-        "summary": "Re-planned today: ORD-19 goes first when the oven is back; ORD-17 slips by another half day.",
-        "reason": "ORD-19 can still ship on time if it goes first. ORD-17 is already late, so half a day more costs less than a second late order."
+        "summary": "Re-planned today: ORD-19 goes first when the oven is back; ORD-18 starts half a day later.",
+        "reason": "ORD-19 is due tomorrow and already at risk. ORD-18 is due on Day 7 and can lose half a day without being late."
       },
       {
         "agent": "maintenance",

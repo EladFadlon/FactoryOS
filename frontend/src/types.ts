@@ -189,6 +189,24 @@ export interface KpiSummary {
   };
 }
 
+/** The profit of one simulated day, with the agents and in the baseline run. */
+export interface DailyKpi {
+  day: number;
+  /** Profit of that day in the run with AI agents, in ILS. For today: profit so far. */
+  profitIls: number;
+  /** Profit of the same day in the baseline run (rule-based policies), in ILS. */
+  baselineProfitIls: number;
+}
+
+// --- Ask the factory ----------------------------------------------------------
+
+/** The factory's reply to a question typed in the chat. */
+export interface ChatAnswer {
+  text: string;
+  /** False when the factory could not answer the question. */
+  understood: boolean;
+}
+
 // --- Crises -------------------------------------------------------------------
 
 export type CrisisKind = 'chip_shortage' | 'oven_failure' | 'rush_order';

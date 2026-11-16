@@ -44,6 +44,7 @@ function makeReadyState(overrides: Partial<FactoryData> = {}): FactoryState {
         scrapRatePct: 2,
         vsBaselinePct: { onTime: 10, profitToday: 5, scrapRate: -10 },
       },
+      dailyKpis: [],
       orders: [makeOrder('ORD-1')],
       materials: [],
       purchases: [],

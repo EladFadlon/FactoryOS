@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { EXAMPLE_QUESTIONS } from '../features/ask/exampleQuestions';
 import {
   answerApproval,
+  askFactory,
+  getDailyKpis,
   getDecisions,
   getKpiSummary,
   getMaterials,
@@ -122,5 +125,19 @@ describe('api (mock mode)', () => {
   it('turns an approval answer into the new purchase status', async () => {
     expect(await answerApproval('PO-205', 'approve')).toEqual({ purchaseId: 'PO-205', status: 'in_transit' });
     expect(await answerApproval('PO-205', 'reject')).toEqual({ purchaseId: 'PO-205', status: 'rejected' });
+  });
+
+  it('returns the profit of each day, oldest first, for both runs', async () => {
+    const days = (await getDailyKpis()).map((kpi) => kpi.day);
+
+    expect(days).toEqual([1, 2, 3, 4]);
+  });
+
+  it('has a prepared answer for every example question of the chat', async () => {
+    for (const question of EXAMPLE_QUESTIONS) {
+      const answer = await askFactory(question);
+      expect(answer.understood, question).toBe(true);
+    }
+    expect((await askFactory('What is the weather?')).understood).toBe(false);
   });
 });

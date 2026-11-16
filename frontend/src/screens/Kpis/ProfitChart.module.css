@@ -1,0 +1,5 @@
+.chart {
+  width: 100%;
+  height: 260px; /* plot area plus the band with the day labels */
+  font-family: var(--font-mono);
+}

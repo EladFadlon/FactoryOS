@@ -1,0 +1,26 @@
+[
+  {
+    "keywords": [
+      "17"
+    ],
+    "answer": "ORD-17 (120 dev boards) was due on Day 3. Two things made it late: pnp-2 was down for 120 minutes on Day 3 after a feeder jam, and the order was 24 MCU chips short. 96 of 120 boards are done. The missing chips were bought from the broker (PO-203) and arrive on Day 6, so the order should ship then: 3 days late, a 6% penalty of 432 ₪."
+  },
+  {
+    "keywords": [
+      "bottleneck"
+    ],
+    "answer": "pnp-1 is the bottleneck: it is busy 94% of the time and 6 boards are waiting in front of it. pnp-2 is close behind at 91%. Pick & place is the slowest step of the line (8 minutes for a dev board), which is why the line has two of these machines."
+  },
+  {
+    "keywords": [
+      "broker"
+    ],
+    "answer": "Only once, for 24 MCU chips (PO-203, 1,320 ₪). ORD-17 was already late and missing exactly these chips. Waiting 10 days for the cheap supplier would have cost the full 20% late penalty, 1,440 ₪. The broker costs 888 ₪ more than the distributor, so buying was cheaper than waiting. The Supervisor took this decision on Day 4."
+  },
+  {
+    "keywords": [
+      "baseline"
+    ],
+    "answer": "So far the agents beat the baseline: on-time delivery is 12% higher, today's profit is 8% higher and the scrap rate is 20% lower. The baseline is the same seeded run, with simple rules instead of agents, for example \"reorder from the cheap supplier when stock drops below 100\"."
+  }
+]

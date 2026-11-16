@@ -39,6 +39,7 @@
 
   /* Charts */
   --color-chart-series: var(--color-accent);
+  --color-chart-baseline: #7a8696; /* the grey comparison series */
   --color-chart-grid: #e6e9ee;
 
   /* Fonts: condensed sans for text, mono for ids and numbers */

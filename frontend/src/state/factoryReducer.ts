@@ -2,6 +2,7 @@ import { addMinutes } from '../lib/simTime';
 import type {
   ApprovalResult,
   CrisisEffect,
+  DailyKpi,
   Decision,
   KpiSummary,
   MaterialStock,
@@ -20,6 +21,8 @@ export interface FactoryData {
   /** Newest first. */
   decisions: Decision[];
   kpiSummary: KpiSummary;
+  /** Oldest first; the last entry is today so far. */
+  dailyKpis: DailyKpi[];
   orders: Order[];
   materials: MaterialStock[];
   purchases: Purchase[];
