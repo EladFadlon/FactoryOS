@@ -1,8 +1,32 @@
 import { describe, expect, it } from 'vitest';
-import { getDecisions, getKpiSummary, getStationHistories, getStations, triggerCrisis } from './index';
+import {
+  getDecisions,
+  getKpiSummary,
+  getMaterials,
+  getOrders,
+  getPurchases,
+  getStationHistories,
+  getStations,
+  triggerCrisis,
+} from './index';
 
 /** The machine ids in config/factory.yaml. The mock data must use exactly these. */
 const MACHINE_IDS = ['printer-1', 'pnp-1', 'pnp-2', 'reflow-1', 'aoi-1', 'test-1', 'rework-1'];
+
+/** Customer prices, material ids and the approval limit of config/factory.yaml. */
+const PRICE_ILS = { dev_board: 60, sensor_module: 65, power_supply: 55 };
+const MATERIAL_IDS = [
+  'pcb_devboard',
+  'pcb_sensor',
+  'pcb_psu',
+  'mcu',
+  'sensor_ic',
+  'power_ic',
+  'passives',
+  'connector',
+  'solder_paste',
+];
+const APPROVAL_THRESHOLD_ILS = 20_000;
 
 describe('api (mock mode)', () => {
   it('returns the 7 stations of config/factory.yaml with valid values', async () => {
@@ -60,5 +84,37 @@ describe('api (mock mode)', () => {
 
     const ids = [...first.decisions, ...second.decisions].map((decision) => decision.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('prices every order with the customer prices of config/factory.yaml', async () => {
+    const orders = await getOrders();
+
+    expect(orders.length).toBeGreaterThan(0);
+    for (const order of orders) {
+      expect(order.valueIls).toBe(order.quantity * PRICE_ILS[order.productId]);
+      expect(order.completedQuantity).toBeLessThanOrEqual(order.quantity);
+    }
+  });
+
+  it('returns every material of config/factory.yaml, never reserving more than the stock', async () => {
+    const materials = await getMaterials();
+
+    expect(materials.map((material) => material.id)).toEqual(MATERIAL_IDS);
+    for (const material of materials) {
+      expect(material.reserved).toBeLessThanOrEqual(material.stock);
+    }
+  });
+
+  it('never ships a purchase above the approval limit without approval', async () => {
+    const purchases = await getPurchases();
+    const { purchases: afterShortage } = await triggerCrisis('chip_shortage');
+
+    for (const purchase of [...purchases, ...afterShortage]) {
+      expect(MATERIAL_IDS).toContain(purchase.materialId);
+      if (purchase.costIls > APPROVAL_THRESHOLD_ILS) {
+        expect(purchase.status).toBe('awaiting_approval');
+      }
+    }
+    expect(afterShortage.some((purchase) => purchase.status === 'awaiting_approval')).toBe(true);
   });
 });

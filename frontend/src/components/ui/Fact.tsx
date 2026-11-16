@@ -5,7 +5,7 @@ interface FactProps {
   value: string;
 }
 
-/** One labelled number in the station inspector. Must be placed inside a <dl>. */
+/** One labelled number in a grey tile. Must be placed inside a <dl>. */
 export function Fact({ label, value }: FactProps) {
   return (
     <div className={styles.fact}>

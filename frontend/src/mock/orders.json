@@ -1,0 +1,8 @@
+[
+  { "id": "ORD-17", "productId": "dev_board", "quantity": 120, "completedQuantity": 96, "dueDay": 3, "status": "late", "valueIls": 7200 },
+  { "id": "ORD-18", "productId": "power_supply", "quantity": 200, "completedQuantity": 0, "dueDay": 7, "status": "on_time", "valueIls": 11000 },
+  { "id": "ORD-19", "productId": "sensor_module", "quantity": 150, "completedQuantity": 40, "dueDay": 5, "status": "at_risk", "valueIls": 9750 },
+  { "id": "ORD-20", "productId": "dev_board", "quantity": 180, "completedQuantity": 0, "dueDay": 7, "status": "on_time", "valueIls": 10800 },
+  { "id": "ORD-21", "productId": "power_supply", "quantity": 150, "completedQuantity": 0, "dueDay": 8, "status": "on_time", "valueIls": 8250 },
+  { "id": "ORD-22", "productId": "dev_board", "quantity": 100, "completedQuantity": 0, "dueDay": 9, "status": "on_time", "valueIls": 6000 }
+]

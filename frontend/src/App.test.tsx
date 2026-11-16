@@ -68,6 +68,57 @@ describe('crisis button', () => {
   });
 });
 
+describe('Orders screen', () => {
+  it('lists the open orders, most urgent first, with status and value', async () => {
+    const user = await renderApp();
+    await user.click(screen.getByRole('link', { name: 'Orders' }));
+
+    const rows = within(screen.getByRole('table', { name: 'Open orders' })).getAllByRole('row');
+    // rows[0] is the header row; ORD-17 is due first.
+    expect(rows[1]).toHaveTextContent('ORD-17');
+    expect(rows[1]).toHaveTextContent('Dev board');
+    expect(rows[1]).toHaveTextContent('Late');
+    expect(rows[1]).toHaveTextContent('7,200 ₪');
+  });
+
+  it('shows the new order after a rush order crisis', async () => {
+    const user = await renderApp();
+    await user.click(screen.getByRole('link', { name: 'Orders' }));
+    expect(screen.queryByText('ORD-31')).not.toBeInTheDocument();
+
+    await triggerCrisis(user, /Rush order/);
+
+    expect(await screen.findByText('ORD-31')).toBeInTheDocument();
+    expect(screen.getByText('24,000 ₪')).toBeInTheDocument();
+  });
+});
+
+describe('Warehouse screen', () => {
+  it('marks a material as low when its free stock is below the reorder point', async () => {
+    const user = await renderApp();
+    await user.click(screen.getByRole('link', { name: 'Warehouse' }));
+
+    const stockTable = screen.getByRole('table', { name: 'Stock' });
+    // mcu: 354 on hand - 314 reserved = 40 free, below the reorder point of 100.
+    const mcuRow = within(stockTable).getByRole('row', { name: /Microcontroller/ });
+    expect(mcuRow).toHaveTextContent('40');
+    expect(mcuRow).toHaveTextContent('Low');
+    expect(within(stockTable).getByRole('row', { name: /Sensor chip/ })).toHaveTextContent('OK');
+  });
+
+  it('after a chip shortage: the cheap delivery shrinks and a big purchase waits for approval', async () => {
+    const user = await renderApp();
+    await user.click(screen.getByRole('link', { name: 'Warehouse' }));
+
+    await triggerCrisis(user, /Chip shortage/);
+
+    const newPurchase = await screen.findByRole('row', { name: /PO-205/ });
+    expect(newPurchase).toHaveTextContent('22,000 ₪');
+    expect(newPurchase).toHaveTextContent('Awaiting approval');
+    expect(screen.getByRole('row', { name: /PO-204/ })).toHaveTextContent('150');
+  });
+});
+
 describe('view-only mode', () => {
   it('shows no badge on a normal URL', async () => {
     await renderApp('/');

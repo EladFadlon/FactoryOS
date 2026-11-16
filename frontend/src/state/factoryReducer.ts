@@ -3,6 +3,9 @@ import type {
   CrisisEffect,
   Decision,
   KpiSummary,
+  MaterialStock,
+  Order,
+  Purchase,
   SimClock,
   Station,
   StationHistory,
@@ -16,6 +19,9 @@ export interface FactoryData {
   /** Newest first. */
   decisions: Decision[];
   kpiSummary: KpiSummary;
+  orders: Order[];
+  materials: MaterialStock[];
+  purchases: Purchase[];
 }
 
 export type FactoryState =
@@ -31,13 +37,28 @@ export type FactoryAction =
 
 export const initialFactoryState: FactoryState = { status: 'loading' };
 
+/**
+ * "Update or insert": returns a copy of `items` where every change replaces the
+ * item with the same id, or is added at the end when the id is new.
+ */
+function upsertById<T extends { id: string }>(items: T[], changes: T[]): T[] {
+  const untouched = items.filter((item) => !changes.some((change) => change.id === item.id));
+  return [...untouched, ...changes];
+}
+
 /** Returns a copy of the data with the effect of a crisis merged in. */
 export function applyCrisisEffect(data: FactoryData, effect: CrisisEffect): FactoryData {
   const stations = data.stations.map((station) => {
     const patch = effect.stationPatches.find((candidate) => candidate.id === station.id);
     return patch ? { ...station, ...patch } : station;
   });
-  return { ...data, stations, decisions: [...effect.decisions, ...data.decisions] };
+  return {
+    ...data,
+    stations,
+    decisions: [...effect.decisions, ...data.decisions],
+    orders: upsertById(data.orders, effect.orders),
+    purchases: upsertById(data.purchases, effect.purchases),
+  };
 }
 
 /**

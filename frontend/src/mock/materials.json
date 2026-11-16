@@ -1,0 +1,11 @@
+[
+  { "id": "pcb_devboard", "unit": "board", "stock": 260, "reserved": 204, "reorderPoint": 50 },
+  { "id": "pcb_sensor", "unit": "board", "stock": 170, "reserved": 110, "reorderPoint": 50 },
+  { "id": "pcb_psu", "unit": "board", "stock": 270, "reserved": 200, "reorderPoint": 50 },
+  { "id": "mcu", "unit": "chip", "stock": 354, "reserved": 314, "reorderPoint": 100 },
+  { "id": "sensor_ic", "unit": "chip", "stock": 200, "reserved": 110, "reorderPoint": 80 },
+  { "id": "power_ic", "unit": "chip", "stock": 520, "reserved": 400, "reorderPoint": 100 },
+  { "id": "passives", "unit": "piece", "stock": 52000, "reserved": 40880, "reorderPoint": 20000 },
+  { "id": "connector", "unit": "piece", "stock": 1500, "reserved": 1122, "reorderPoint": 300 },
+  { "id": "solder_paste", "unit": "gram", "stock": 2600, "reserved": 2036, "reorderPoint": 500 }
+]

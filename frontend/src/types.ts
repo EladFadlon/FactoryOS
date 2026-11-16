@@ -74,6 +74,73 @@ export interface StationHistory {
   samples: StationSample[];
 }
 
+// --- Orders -------------------------------------------------------------------
+
+/** Product ids, as in the `products` section of config/factory.yaml. */
+export type ProductId = 'dev_board' | 'sensor_module' | 'power_supply';
+
+/**
+ * - on_time: will ship by its due day
+ * - at_risk: may miss its due day if nothing changes
+ * - late: the due day has passed and it has not shipped
+ */
+export type OrderStatus = 'on_time' | 'at_risk' | 'late';
+
+/** One open customer order. */
+export interface Order {
+  /** e.g. "ORD-17" */
+  id: string;
+  productId: ProductId;
+  /** Boards ordered. */
+  quantity: number;
+  /** Boards that already passed the functional test. */
+  completedQuantity: number;
+  /** The simulated day the order must ship. */
+  dueDay: number;
+  status: OrderStatus;
+  /** quantity x customer price of the product, in ILS. */
+  valueIls: number;
+}
+
+// --- Warehouse ----------------------------------------------------------------
+
+/** Units, as in the `materials` section of config/factory.yaml. */
+export type MaterialUnit = 'board' | 'chip' | 'piece' | 'gram';
+
+/** Stock of one material in the warehouse. */
+export interface MaterialStock {
+  /** Material id from config/factory.yaml, e.g. "mcu". */
+  id: string;
+  unit: MaterialUnit;
+  /** Units physically in the warehouse. */
+  stock: number;
+  /** Units of that stock already promised to open orders. Never more than `stock`. */
+  reserved: number;
+  /** Buy more when the free stock (stock - reserved) drops below this. */
+  reorderPoint: number;
+}
+
+/**
+ * - awaiting_approval: costs more than 20,000 ILS, the manager must approve it first
+ * - in_transit: ordered, on its way to the warehouse
+ * - rejected: the manager said no
+ */
+export type PurchaseStatus = 'awaiting_approval' | 'in_transit' | 'rejected';
+
+/** One purchase of a material from a supplier. */
+export interface Purchase {
+  /** e.g. "PO-204" */
+  id: string;
+  materialId: string;
+  /** Supplier id from config/factory.yaml, e.g. "chipdist". */
+  supplierId: string;
+  quantity: number;
+  costIls: number;
+  /** The simulated day the delivery is expected. */
+  arrivalDay: number;
+  status: PurchaseStatus;
+}
+
 // --- Agent decisions ----------------------------------------------------------
 
 export type AgentName = 'orders' | 'planning' | 'maintenance' | 'procurement' | 'supervisor';
@@ -125,4 +192,8 @@ export interface CrisisEffect {
   stationPatches: StationPatch[];
   /** The agents' first reactions, newest first. */
   decisions: Decision[];
+  /** Orders that are new or changed. An order with a known id replaces the old one. */
+  orders: Order[];
+  /** Purchases that are new or changed. A purchase with a known id replaces the old one. */
+  purchases: Purchase[];
 }

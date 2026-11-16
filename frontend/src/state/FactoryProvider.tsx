@@ -6,14 +6,18 @@ import { factoryReducer, initialFactoryState, type FactoryData } from './factory
 import styles from './FactoryProvider.module.css';
 
 async function loadFactoryData(): Promise<FactoryData> {
-  const [clock, stations, stationHistories, decisions, kpiSummary] = await Promise.all([
-    api.getSimClock(),
-    api.getStations(),
-    api.getStationHistories(),
-    api.getDecisions(),
-    api.getKpiSummary(),
-  ]);
-  return { clock, stations, stationHistories, decisions, kpiSummary };
+  const [clock, stations, stationHistories, decisions, kpiSummary, orders, materials, purchases] =
+    await Promise.all([
+      api.getSimClock(),
+      api.getStations(),
+      api.getStationHistories(),
+      api.getDecisions(),
+      api.getKpiSummary(),
+      api.getOrders(),
+      api.getMaterials(),
+      api.getPurchases(),
+    ]);
+  return { clock, stations, stationHistories, decisions, kpiSummary, orders, materials, purchases };
 }
 
 /**

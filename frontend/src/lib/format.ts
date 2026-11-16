@@ -1,9 +1,22 @@
 import type { Tone } from '../components/ui/StatusBadge';
-import type { AgentName, MachineType, StationState } from '../types';
+import type {
+  AgentName,
+  MachineType,
+  MaterialUnit,
+  OrderStatus,
+  ProductId,
+  PurchaseStatus,
+  StationState,
+} from '../types';
 
 /** 4280 -> "4,280 ₪" */
 export function formatIls(amount: number): string {
   return `${Math.round(amount).toLocaleString('en-US')} ₪`;
+}
+
+/** 52000 -> "52,000" */
+export function formatNumber(value: number): string {
+  return value.toLocaleString('en-US');
 }
 
 /** 12 -> "+12%", -20 -> "−20%" (with a real minus sign). */
@@ -44,4 +57,65 @@ export const AGENT_LABELS: Record<AgentName, string> = {
   maintenance: 'Maintenance',
   procurement: 'Procurement',
   supervisor: 'Supervisor',
+};
+
+export const PRODUCT_LABELS: Record<ProductId, string> = {
+  dev_board: 'Dev board',
+  sensor_module: 'Sensor module',
+  power_supply: 'Power supply',
+};
+
+export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
+  on_time: 'On time',
+  at_risk: 'At risk',
+  late: 'Late',
+};
+
+export const ORDER_STATUS_TONES: Record<OrderStatus, Tone> = {
+  on_time: 'good',
+  at_risk: 'warning',
+  late: 'bad',
+};
+
+export const PURCHASE_STATUS_LABELS: Record<PurchaseStatus, string> = {
+  awaiting_approval: 'Awaiting approval',
+  in_transit: 'In transit',
+  rejected: 'Rejected',
+};
+
+export const PURCHASE_STATUS_TONES: Record<PurchaseStatus, Tone> = {
+  awaiting_approval: 'warning',
+  in_transit: 'good',
+  rejected: 'bad',
+};
+
+export const MATERIAL_UNIT_LABELS: Record<MaterialUnit, string> = {
+  board: 'boards',
+  chip: 'chips',
+  piece: 'pieces',
+  gram: 'grams',
+};
+
+/**
+ * Readable names for the material and supplier ids of config/factory.yaml.
+ * `Partial` because an id that is missing here gives `undefined`; callers then show the id itself.
+ */
+export const MATERIAL_LABELS: Partial<Record<string, string>> = {
+  pcb_devboard: 'Dev board PCB',
+  pcb_sensor: 'Sensor module PCB',
+  pcb_psu: 'Power supply PCB',
+  mcu: 'Microcontroller',
+  sensor_ic: 'Sensor chip',
+  power_ic: 'Power chip',
+  passives: 'Passive components',
+  connector: 'Connectors',
+  solder_paste: 'Solder paste',
+};
+
+export const SUPPLIER_LABELS: Partial<Record<string, string>> = {
+  chipdist: 'Distributor: cheap, slow',
+  chipbroker: 'Broker: fast, about 3× the price',
+  'passives-il': 'Passives supplier',
+  pcbfab: 'PCB manufacturer',
+  solderco: 'Solder paste supplier',
 };

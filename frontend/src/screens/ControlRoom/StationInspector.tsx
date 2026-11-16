@@ -1,4 +1,5 @@
 import { TrendChart } from '../../components/charts/TrendChart';
+import { Fact } from '../../components/ui/Fact';
 import { Panel } from '../../components/ui/Panel';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import {
@@ -9,7 +10,6 @@ import {
 } from '../../lib/format';
 import { SHIFT_MINUTES } from '../../lib/simTime';
 import type { Station, StationSample } from '../../types';
-import { Fact } from './Fact';
 import styles from './StationInspector.module.css';
 
 interface StationInspectorProps {

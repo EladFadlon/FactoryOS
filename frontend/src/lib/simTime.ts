@@ -23,3 +23,12 @@ export function formatShiftMinute(minute: number): string {
 export function formatSimTime(time: SimTime): string {
   return `Day ${time.day} · ${formatShiftMinute(time.minute)}`;
 }
+
+/** How far a day is from today: "today", "tomorrow", "in 3 days", "1 day ago". */
+export function describeDayFromToday(day: number, today: number): string {
+  const difference = day - today;
+  if (difference === 0) return 'today';
+  if (difference === 1) return 'tomorrow';
+  if (difference > 1) return `in ${difference} days`;
+  return difference === -1 ? '1 day ago' : `${-difference} days ago`;
+}

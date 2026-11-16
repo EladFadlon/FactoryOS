@@ -1,0 +1,65 @@
+/* Shared look of every data table. Import it next to a component's own styles:
+   import table from '../../components/ui/table.module.css'; */
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: var(--space-2) var(--space-4);
+  font: var(--font-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--color-text-muted);
+  background: var(--color-surface-sunken);
+  border-bottom: var(--border);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr {
+  transition: background var(--transition);
+}
+
+.table tbody tr:hover {
+  background: var(--color-bg);
+}
+
+/* Ids and numbers use the mono font. Numbers line up on the right. */
+.table .mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+}
+
+.table .numeric {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table td.numeric {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+}
+
+/* A smaller grey second line inside a cell. */
+.secondary {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}

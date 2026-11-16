@@ -11,6 +11,9 @@ import clockJson from '../mock/clock.json';
 import crisesJson from '../mock/crises.json';
 import decisionsJson from '../mock/decisions.json';
 import kpiSummaryJson from '../mock/kpiSummary.json';
+import materialsJson from '../mock/materials.json';
+import ordersJson from '../mock/orders.json';
+import purchasesJson from '../mock/purchases.json';
 import stationHistoriesJson from '../mock/stationHistories.json';
 import stationsJson from '../mock/stations.json';
 import type {
@@ -18,6 +21,9 @@ import type {
   CrisisKind,
   Decision,
   KpiSummary,
+  MaterialStock,
+  Order,
+  Purchase,
   SimClock,
   SimTime,
   Station,
@@ -74,12 +80,29 @@ export function getKpiSummary(): Promise<KpiSummary> {
   return respond(kpiSummaryJson);
 }
 
+/** Open customer orders. */
+export function getOrders(): Promise<Order[]> {
+  return respond(ordersJson as Order[]);
+}
+
+/** Stock of every material in the warehouse. */
+export function getMaterials(): Promise<MaterialStock[]> {
+  return respond(materialsJson as MaterialStock[]);
+}
+
+/** Purchases that are on their way or waiting for the manager's approval. */
+export function getPurchases(): Promise<Purchase[]> {
+  return respond(purchasesJson as Purchase[]);
+}
+
 // --- Actions ------------------------------------------------------------------
 
 /** The shape of one entry in mock/crises.json: the effect without ids and times. */
 interface CrisisTemplate {
   stationPatches: StationPatch[];
   decisions: Omit<Decision, 'id' | 'time'>[];
+  orders: Order[];
+  purchases: Purchase[];
 }
 
 const crisisTemplates = crisesJson as Record<CrisisKind, CrisisTemplate>;
@@ -96,5 +119,5 @@ export function triggerCrisis(kind: CrisisKind): Promise<CrisisEffect> {
     crisisDecisionCount += 1;
     return { ...decision, id: `dec-crisis-${crisisDecisionCount}`, time };
   });
-  return respond({ kind, stationPatches: template.stationPatches, decisions });
+  return respond({ ...template, kind, decisions });
 }

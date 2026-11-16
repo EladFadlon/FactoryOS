@@ -1,0 +1,6 @@
+[
+  { "id": "PO-201", "materialId": "pcb_devboard", "supplierId": "pcbfab", "quantity": 300, "costIls": 2400, "arrivalDay": 8, "status": "in_transit" },
+  { "id": "PO-202", "materialId": "passives", "supplierId": "passives-il", "quantity": 40000, "costIls": 800, "arrivalDay": 6, "status": "in_transit" },
+  { "id": "PO-203", "materialId": "mcu", "supplierId": "chipbroker", "quantity": 60, "costIls": 3300, "arrivalDay": 6, "status": "in_transit" },
+  { "id": "PO-204", "materialId": "mcu", "supplierId": "chipdist", "quantity": 500, "costIls": 9000, "arrivalDay": 14, "status": "in_transit" }
+]

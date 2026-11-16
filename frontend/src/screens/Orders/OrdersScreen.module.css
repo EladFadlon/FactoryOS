@@ -1,0 +1,9 @@
+.stack {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* The screen header brings its own bottom margin; the grid gap replaces it here. */
+.stack > :first-child {
+  margin-bottom: 0;
+}
