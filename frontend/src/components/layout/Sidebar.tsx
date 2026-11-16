@@ -1,5 +1,6 @@
 import { NavLink, useLocation } from 'react-router';
-import { NAV_ITEMS } from '../../navigation';
+import { APPROVALS_PATH, NAV_ITEMS } from '../../navigation';
+import { useFactory } from '../../state/factoryContext';
 import { BrandMark } from './BrandMark';
 import styles from './Sidebar.module.css';
 
@@ -7,6 +8,8 @@ import styles from './Sidebar.module.css';
 export function Sidebar() {
   // Keep the query string (e.g. `?view=1`) when moving between screens.
   const { search } = useLocation();
+  const { purchases } = useFactory();
+  const waitingApprovals = purchases.filter((purchase) => purchase.status === 'awaiting_approval').length;
 
   return (
     <aside className={styles.sidebar}>
@@ -29,6 +32,11 @@ export function Sidebar() {
           >
             <item.icon className={styles.icon} aria-hidden="true" />
             {item.label}
+            {item.path === APPROVALS_PATH && waitingApprovals > 0 && (
+              <span className={styles.counter} aria-label={`${waitingApprovals} waiting`}>
+                {waitingApprovals}
+              </span>
+            )}
           </NavLink>
         ))}
       </nav>

@@ -17,6 +17,8 @@ import purchasesJson from '../mock/purchases.json';
 import stationHistoriesJson from '../mock/stationHistories.json';
 import stationsJson from '../mock/stations.json';
 import type {
+  ApprovalAnswer,
+  ApprovalResult,
   CrisisEffect,
   CrisisKind,
   Decision,
@@ -120,4 +122,13 @@ export function triggerCrisis(kind: CrisisKind): Promise<CrisisEffect> {
     return { ...decision, id: `dec-crisis-${crisisDecisionCount}`, time };
   });
   return respond({ ...template, kind, decisions });
+}
+
+/**
+ * Sends the manager's answer for a purchase that waits for approval and
+ * returns the purchase's new status.
+ * Mock mode: nothing is saved; an approved purchase is simply "in transit".
+ */
+export function answerApproval(purchaseId: string, answer: ApprovalAnswer): Promise<ApprovalResult> {
+  return respond({ purchaseId, status: answer === 'approve' ? 'in_transit' : 'rejected' });
 }

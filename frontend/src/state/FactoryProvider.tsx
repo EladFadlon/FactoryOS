@@ -1,6 +1,6 @@
 import { useEffect, useReducer, type ReactNode } from 'react';
 import * as api from '../api';
-import type { CrisisKind } from '../types';
+import type { ApprovalAnswer, CrisisKind } from '../types';
 import { FactoryContext } from './factoryContext';
 import { factoryReducer, initialFactoryState, type FactoryData } from './factoryReducer';
 import styles from './FactoryProvider.module.css';
@@ -69,7 +69,11 @@ export function FactoryProvider({ children }: { children: ReactNode }) {
     const effect = await api.triggerCrisis(kind);
     dispatch({ type: 'crisisApplied', effect });
   }
-  const value = { ...state.data, triggerCrisis };
+  async function answerApproval(purchaseId: string, answer: ApprovalAnswer) {
+    const result = await api.answerApproval(purchaseId, answer);
+    dispatch({ type: 'approvalAnswered', result });
+  }
+  const value = { ...state.data, triggerCrisis, answerApproval };
 
   return <FactoryContext value={value}>{children}</FactoryContext>;
 }

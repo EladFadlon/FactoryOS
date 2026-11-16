@@ -1,0 +1,25 @@
+.stack {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 860px; /* cards with text read better when they are not too wide */
+}
+
+/* The screen header brings its own bottom margin; the grid gap replaces it here. */
+.stack > :first-child {
+  margin-bottom: 0;
+}
+
+.viewOnlyNote {
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-radius: var(--radius);
+}
+
+.empty {
+  padding: var(--space-5) var(--space-4);
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius);
+}

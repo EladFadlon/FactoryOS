@@ -112,14 +112,82 @@ describe('Warehouse screen', () => {
 
     await triggerCrisis(user, /Chip shortage/);
 
-    const newPurchase = await screen.findByRole('row', { name: /PO-205/ });
+    const newPurchase = await screen.findByRole('row', { name: /PO-206/ });
     expect(newPurchase).toHaveTextContent('22,000 ₪');
     expect(newPurchase).toHaveTextContent('Awaiting approval');
     expect(screen.getByRole('row', { name: /PO-204/ })).toHaveTextContent('150');
   });
 });
 
+describe('Decision feed', () => {
+  it('shows every decision with its reason, and filters by agent', async () => {
+    const user = await renderApp();
+    await user.click(screen.getByRole('link', { name: 'Decision feed' }));
+
+    const feed = screen.getByRole('list');
+    expect(within(feed).getAllByRole('listitem')).toHaveLength(13);
+    expect(within(feed).getByText(/every degree adds about 1% AOI defects/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /^Supervisor/ }));
+
+    const shown = within(screen.getByRole('list')).getAllByRole('listitem');
+    expect(shown).toHaveLength(2);
+    for (const item of shown) {
+      expect(item).toHaveTextContent('Supervisor');
+    }
+    expect(screen.getByRole('button', { name: /^Supervisor/ })).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+
+describe('Approvals screen', () => {
+  it('approving a purchase removes it from the waiting list and puts it in transit', async () => {
+    const user = await renderApp();
+    await user.click(screen.getByRole('link', { name: /Approvals/ }));
+    const card = screen.getByRole('article', { name: 'Purchase PO-205' });
+    expect(card).toHaveTextContent('21,600 ₪');
+    expect(card).toHaveTextContent('1,600 ₪ above the limit');
+
+    await user.click(within(card).getByRole('button', { name: 'Approve' }));
+
+    expect(await screen.findByText('Nothing is waiting for you', { exact: false })).toBeInTheDocument();
+    expect(screen.getByText('Approved')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('link', { name: 'Warehouse' }));
+    expect(screen.getByRole('row', { name: /PO-205/ })).toHaveTextContent('In transit');
+  });
+
+  it('rejecting a purchase removes it from the Warehouse list', async () => {
+    const user = await renderApp();
+    await user.click(screen.getByRole('link', { name: /Approvals/ }));
+
+    await user.click(screen.getByRole('button', { name: 'Reject' }));
+
+    expect(await screen.findByText('Rejected')).toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: 'Warehouse' }));
+    expect(screen.queryByRole('row', { name: /PO-205/ })).not.toBeInTheDocument();
+  });
+
+  it('counts the waiting purchases next to the sidebar link', async () => {
+    const user = await renderApp();
+    expect(screen.getByRole('link', { name: /Approvals/ })).toHaveTextContent('1');
+
+    await triggerCrisis(user, /Chip shortage/);
+
+    expect(await screen.findByRole('link', { name: /Approvals.*2 waiting/ })).toBeInTheDocument();
+  });
+});
+
 describe('view-only mode', () => {
+  it('hides Approve and Reject, but still shows the request', async () => {
+    const user = await renderApp('/?view=1');
+    await user.click(screen.getByRole('link', { name: /Approvals/ }));
+
+    expect(screen.getByRole('article', { name: 'Purchase PO-205' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Approve' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Reject' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Trigger crisis' })).toBeEnabled();
+  });
+
   it('shows no badge on a normal URL', async () => {
     await renderApp('/');
 

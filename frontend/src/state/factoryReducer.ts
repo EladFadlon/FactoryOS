@@ -1,5 +1,6 @@
 import { addMinutes } from '../lib/simTime';
 import type {
+  ApprovalResult,
   CrisisEffect,
   Decision,
   KpiSummary,
@@ -33,7 +34,8 @@ export type FactoryAction =
   | { type: 'loaded'; data: FactoryData }
   | { type: 'failed'; message: string }
   | { type: 'tick' }
-  | { type: 'crisisApplied'; effect: CrisisEffect };
+  | { type: 'crisisApplied'; effect: CrisisEffect }
+  | { type: 'approvalAnswered'; result: ApprovalResult };
 
 export const initialFactoryState: FactoryState = { status: 'loading' };
 
@@ -83,5 +85,12 @@ export function factoryReducer(state: FactoryState, action: FactoryAction): Fact
     }
     case 'crisisApplied':
       return { status: 'ready', data: applyCrisisEffect(state.data, action.effect) };
+    case 'approvalAnswered': {
+      const { purchaseId, status } = action.result;
+      const purchases = state.data.purchases.map((purchase) =>
+        purchase.id === purchaseId ? { ...purchase, status } : purchase,
+      );
+      return { status: 'ready', data: { ...state.data, purchases } };
+    }
   }
 }

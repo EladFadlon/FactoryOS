@@ -72,6 +72,21 @@
   stroke-width: 1.75;
 }
 
+/* The number of purchases that wait for approval, at the right end of its link. */
+.counter {
+  min-width: 22px;
+  margin-left: auto;
+  padding: 0 var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  line-height: 22px;
+  text-align: center;
+  color: var(--color-text);
+  background: var(--color-waiting-soft);
+  border: 1px solid var(--color-waiting);
+  border-radius: 11px;
+}
+
 .mode {
   margin-top: auto;
   padding: var(--space-3);

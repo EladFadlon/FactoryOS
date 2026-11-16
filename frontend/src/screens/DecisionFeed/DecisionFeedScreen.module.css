@@ -1,0 +1,26 @@
+.stack {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* The screen header brings its own bottom margin; the grid gap replaces it here. */
+.stack > :first-child {
+  margin-bottom: 0;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.empty {
+  padding: var(--space-5) var(--space-4);
+  color: var(--color-text-muted);
+}

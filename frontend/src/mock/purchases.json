@@ -1,6 +1,7 @@
 [
-  { "id": "PO-201", "materialId": "pcb_devboard", "supplierId": "pcbfab", "quantity": 300, "costIls": 2400, "arrivalDay": 8, "status": "in_transit" },
-  { "id": "PO-202", "materialId": "passives", "supplierId": "passives-il", "quantity": 40000, "costIls": 800, "arrivalDay": 6, "status": "in_transit" },
-  { "id": "PO-203", "materialId": "mcu", "supplierId": "chipbroker", "quantity": 60, "costIls": 3300, "arrivalDay": 6, "status": "in_transit" },
-  { "id": "PO-204", "materialId": "mcu", "supplierId": "chipdist", "quantity": 500, "costIls": 9000, "arrivalDay": 14, "status": "in_transit" }
+  {"id": "PO-201", "materialId": "pcb_devboard", "supplierId": "pcbfab", "quantity": 300, "costIls": 2400, "arrivalDay": 8, "status": "in_transit", "reason": "Dev boards are in three open orders; PCB stock would run out on Day 7 without it."},
+  {"id": "PO-202", "materialId": "passives", "supplierId": "passives-il", "quantity": 40000, "costIls": 800, "arrivalDay": 6, "status": "in_transit", "reason": "Free passive components fell below the reorder point of 20,000."},
+  {"id": "PO-203", "materialId": "mcu", "supplierId": "chipbroker", "quantity": 60, "costIls": 3300, "arrivalDay": 6, "status": "in_transit", "reason": "ORD-17 was 60 chips short and already late. The broker delivers in 2 days."},
+  {"id": "PO-204", "materialId": "mcu", "supplierId": "chipdist", "quantity": 500, "costIls": 9000, "arrivalDay": 14, "status": "in_transit", "reason": "Free MCU stock is below the reorder point of 100. There is no rush, so the cheap supplier is enough."},
+  {"id": "PO-205", "materialId": "power_ic", "supplierId": "chipdist", "quantity": 2400, "costIls": 21600, "arrivalDay": 14, "status": "awaiting_approval", "reason": "Power supplies are the most ordered product this week. Two weeks of stock from the cheap supplier (9 ₪ per chip) avoids paying the broker 27 ₪ later."}
 ]

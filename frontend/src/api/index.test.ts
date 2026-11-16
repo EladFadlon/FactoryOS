@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  answerApproval,
   getDecisions,
   getKpiSummary,
   getMaterials,
@@ -116,5 +117,10 @@ describe('api (mock mode)', () => {
       }
     }
     expect(afterShortage.some((purchase) => purchase.status === 'awaiting_approval')).toBe(true);
+  });
+
+  it('turns an approval answer into the new purchase status', async () => {
+    expect(await answerApproval('PO-205', 'approve')).toEqual({ purchaseId: 'PO-205', status: 'in_transit' });
+    expect(await answerApproval('PO-205', 'reject')).toEqual({ purchaseId: 'PO-205', status: 'rejected' });
   });
 });

@@ -139,6 +139,17 @@ export interface Purchase {
   /** The simulated day the delivery is expected. */
   arrivalDay: number;
   status: PurchaseStatus;
+  /** Why the Procurement agent wants this purchase. */
+  reason: string;
+}
+
+/** What the manager can answer to a purchase that waits for approval. */
+export type ApprovalAnswer = 'approve' | 'reject';
+
+/** The server's reply to an approval answer: the purchase and its new status. */
+export interface ApprovalResult {
+  purchaseId: string;
+  status: PurchaseStatus;
 }
 
 // --- Agent decisions ----------------------------------------------------------

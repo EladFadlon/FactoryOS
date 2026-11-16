@@ -22,16 +22,18 @@
         "quantity": 150,
         "costIls": 2700,
         "arrivalDay": 14,
-        "status": "in_transit"
+        "status": "in_transit",
+        "reason": "Free MCU stock is below the reorder point of 100. chipdist cut this delivery from 500 to 150 chips."
       },
       {
-        "id": "PO-205",
+        "id": "PO-206",
         "materialId": "mcu",
         "supplierId": "chipbroker",
         "quantity": 400,
         "costIls": 22000,
         "arrivalDay": 6,
-        "status": "awaiting_approval"
+        "status": "awaiting_approval",
+        "reason": "chipdist cut its chip deliveries by 70%. Without these chips ORD-20 and ORD-22 cannot start on time."
       }
     ]
   },
