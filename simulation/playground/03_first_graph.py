@@ -19,7 +19,7 @@ class OrderState(TypedDict):
     decision: str
     reason: str
     status: str
-
+    shortfall: int
 
 class Decision(TypedDict):
     decision: Literal["accept", "escalate"]
@@ -30,12 +30,13 @@ decider = model.with_structured_output(Decision)
 
 
 def check_capacity(state):
-    return {"capacity": 54}
+    capacity = 54  # Assume a fixed capacity for this example
+    return {"capacity": capacity, "shortfall": max(0, state["boards"] - capacity)}
 
 
 def decide(state):
-    prompt = f"""You are the orders manager of a PCB assembly factory. You have {state['boards']} boards to produce, and your capacity is {state['capacity']}.
-                Should you accept the order or escalate it to your manager? Please provide a decision and a reason."""
+    prompt = f"""You are the orders manager of a PCB assembly factory. A customer ordered {state['boards']} boards. Capacity: {state['capacity']}. Shortfall: {state['shortfall']}. If the shortfall is 0, accept. Otherwise, escalate to the manager.
+                Explain in one sentence, using only the numbers given."""
     return decider.invoke(prompt)
 
 
