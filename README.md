@@ -4,6 +4,11 @@ An agentic manufacturing simulation: a simulated PCB assembly factory — one SM
 
 > Status: Phase 0 — setup. See `docs/devlog.md` for the latest progress.
 
+## First result: finding the bottleneck
+![SimPy simulation of the SMT line: one vs. two pick-and-place machines over an 8-hour shift](docs/media/factoryos-sim.gif)
+
+Same seed, two setups: a 2nd pick-and-place machine cuts average lead time by ~30% (33.8 → 23.6 min), and the bottleneck shifts to the reflow oven. Each run is a discrete-event simulation in SimPy ([`simulation/playground/02_two_stations.py`](simulation/playground/02_two_stations.py)) with the same random seed, so the only difference is the extra machine. This simulation is what the AI agents will make their decisions on.
+
 ## Core idea
 Code computes, agents decide. The simulation, scheduling algorithms and database are plain, tested code. Agents are invoked only on events, choose between options, and explain their decisions.
 
