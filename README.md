@@ -21,7 +21,15 @@ The factory is judged on two numbers:
 
 ## The factory
 - **Order flow:** customer order → Orders agent accepts, rejects or proposes a new date → Planning agent schedules it → Procurement agent checks the warehouse and buys missing chips → boards go through the SMT line → Maintenance agent watches machine health → the order ships, on time or late. The Supervisor resolves conflicts between agents.
-- **Money:** each product has a material cost and a customer price (starting values in ₪ per board: sensor module 30 / 50, dev board 40 / 70, power supply 55 / 90). Late penalty: 2% of order value per day late, capped at 20%.
+- **Money:** material cost per board is computed from the BOM and supplier prices in `config/factory.yaml`. Starting values in ₪ per board:
+
+  | Product | Material (distributor chips) | Material (broker chips) | Customer price |
+  |---|---|---|---|
+  | Dev board | 34.5 | 71.5 | 60 |
+  | Sensor module | 37.1 | 98.1 | 65 |
+  | Power supply | 30.2 | 66.2 | 55 |
+
+  Broker chips make every board loss-making, so buying from the broker only pays off when it avoids a bigger late penalty. Late penalty: 2% of order value per day late, capped at 20%.
 - **Warehouse:** stock per chip type, purchases in transit with arrival dates, stock reserved for open orders.
 - **Suppliers:** cheap, slow distributor vs. fast broker at ~3× the price. Purchases above 20,000 ₪ need manager approval.
 - **Crises:** chip shortage, reflow oven drift → yield drop, huge rush order.
