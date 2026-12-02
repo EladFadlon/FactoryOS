@@ -34,3 +34,8 @@ End every session with three lines: what I did, where I stopped, the next step.
 - Did: first LangGraph graph (03_first_graph): check_capacity → route → accept / escalate, no LLM.
 - Learned: state = TypedDict, nodes return only changed keys, conditional edge takes a list of targets.
 - Next: connect an LLM (Gemini free tier) — API keys first.
+
+## 15-11-2026 (brainstorm)
+- Did: brainstorm on factory + dashboard; README, TASKS and ideas updated.
+- Decided: KPIs = on-time % + profit; money model, warehouse, 6 dashboard screens, crisis button, agents vs. baseline comparison.
+- Next: Gemini API key, then LLM decision in 03_first_graph.
