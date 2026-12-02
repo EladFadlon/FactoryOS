@@ -37,7 +37,15 @@ def check_capacity(state):
 def decide(state):
     prompt = f"""You are the orders manager of a PCB assembly factory. A customer ordered {state['boards']} boards. Capacity: {state['capacity']}. Shortfall: {state['shortfall']}. If the shortfall is 0, accept. Otherwise, escalate to the manager.
                 Explain in one sentence, using only the numbers given."""
-    return decider.invoke(prompt)
+    try:
+        return decider.invoke(prompt)
+    except Exception as e:
+        print(f"LLM failed: {e}")
+        if state["shortfall"] == 0:
+            return {"decision": "accept", "reason": "fallback rule: No shortfall, capacity is sufficient."}
+        else:
+            return {"decision": "escalate", "reason": f"fallback rule: Shortfall of {state['shortfall']} boards, capacity is insufficient."}
+    
 
 
 def accept(state):
