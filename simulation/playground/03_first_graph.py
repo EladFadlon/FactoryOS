@@ -1,13 +1,13 @@
 """Sessions 5-6: first LangGraph graph — an LLM decides whether to accept an order.
 check_capacity -> decide -> route -> accept / escalate -> END
 
-Run:  uv run --with langgraph --with langchain-google-genai --with python-dotenv --with "cryptography<49" python simulation/playground/03_first_graph.py
-"""
+Run:  PYTHONPATH=agents uv run --with langgraph --with langchain-google-genai --with python-dotenv --with "cryptography<49" python simulation/playground/03_first_graph.py"""
 
 from typing import TypedDict, Literal
 from langgraph.graph import StateGraph, START, END
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
+from factoryos_agents.order_rules import decide_by_rule
 
 load_dotenv()
 model = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", timeout=30, max_retries=1)
@@ -41,10 +41,10 @@ def decide(state):
         return decider.invoke(prompt)
     except Exception as e:
         print(f"LLM failed: {e}")
-        if state["shortfall"] == 0:
-            return {"decision": "accept", "reason": "fallback rule: No shortfall, capacity is sufficient."}
-        else:
-            return {"decision": "escalate", "reason": f"fallback rule: Shortfall of {state['shortfall']} boards, capacity is insufficient."}
+        result = decide_by_rule(state['shortfall'])
+        result["reason"] = "fallback rule: " + result["reason"]
+        return result
+
     
 
 
