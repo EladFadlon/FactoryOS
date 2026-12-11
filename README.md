@@ -65,6 +65,16 @@ docs/        plan, devlog, ideas, ADRs
 cp .env.example .env      # add your free API keys
 docker compose up         # db + backend + frontend
 ```
+## Run the dashboard
+The dashboard already runs on mock data: no backend and no API keys needed.
+```bash
+cd frontend && npm install && npm run dev    # http://localhost:5173
+```
+Or with Docker (starts the database and the dashboard):
+```bash
+docker compose up                            # http://localhost:5173
+```
+Add `?view=1` to the URL for view-only mode. How the code is organized: [docs/frontend-overview.md](docs/frontend-overview.md).
 
 ## Stack
 Python 3.12 · C++17 · pybind11 · CMake · GoogleTest · SimPy · FastAPI · SQLAlchemy · PostgreSQL · LangGraph · MCP · Gemini (free tier) / OpenRouter / Ollama · React · Recharts · Langfuse · Docker · GitHub Actions
