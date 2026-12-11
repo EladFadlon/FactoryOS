@@ -1,0 +1,11 @@
+.schematic {
+  display: block;
+  width: 100%;
+  min-width: 860px; /* below this the text in the chips gets too small to read */
+  height: auto;
+}
+
+.chipShadow {
+  flood-color: var(--color-text);
+  flood-opacity: 0.16;
+}

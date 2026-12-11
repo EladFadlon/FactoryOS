@@ -1,0 +1,9 @@
+[
+  { "id": "printer-1", "type": "paste_printer", "state": "working", "utilizationPct": 82, "queueLength": 1, "mtbfMinutes": 4000, "repairMinutes": 60 },
+  { "id": "pnp-1", "type": "pick_and_place", "state": "working", "utilizationPct": 94, "queueLength": 6, "mtbfMinutes": 2400, "repairMinutes": 120 },
+  { "id": "pnp-2", "type": "pick_and_place", "state": "working", "utilizationPct": 91, "queueLength": 5, "mtbfMinutes": 2400, "repairMinutes": 120 },
+  { "id": "reflow-1", "type": "reflow_oven", "state": "working", "utilizationPct": 71, "queueLength": 2, "mtbfMinutes": 6000, "repairMinutes": 180 },
+  { "id": "aoi-1", "type": "aoi", "state": "working", "utilizationPct": 58, "queueLength": 1, "mtbfMinutes": 8000, "repairMinutes": 60 },
+  { "id": "test-1", "type": "functional_test", "state": "working", "utilizationPct": 66, "queueLength": 2, "mtbfMinutes": 5000, "repairMinutes": 90 },
+  { "id": "rework-1", "type": "rework", "state": "waiting", "utilizationPct": 12, "queueLength": 0, "mtbfMinutes": 10000, "repairMinutes": 30 }
+]

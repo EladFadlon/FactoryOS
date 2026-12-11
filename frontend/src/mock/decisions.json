@@ -1,0 +1,132 @@
+[
+  {
+    "id": "dec-105",
+    "time": {
+      "day": 4,
+      "minute": 205
+    },
+    "agent": "maintenance",
+    "summary": "Booked a 45-minute calibration of reflow-1 right after order ORD-17.",
+    "reason": "The oven has drifted 2.1 °C above its 245 °C target, and every degree adds about 1% AOI defects. Calibrating between two orders costs less than the boards it would scrap."
+  },
+  {
+    "id": "dec-104",
+    "time": {
+      "day": 4,
+      "minute": 178
+    },
+    "agent": "procurement",
+    "summary": "Ordered 500 MCU chips from chipdist for 9,000 ₪.",
+    "reason": "Every MCU chip in stock is already reserved for open orders, so free stock is far below the reorder point of 100. The new chips are for later orders, so the cheap supplier (18 ₪ per chip, 10 days) is enough."
+  },
+  {
+    "id": "dec-103",
+    "time": {
+      "day": 4,
+      "minute": 130
+    },
+    "agent": "planning",
+    "summary": "Moved ORD-19 (sensor modules) ahead of ORD-18 (power supplies) on the pick & place machines.",
+    "reason": "ORD-19 is due on Day 5 and ORD-18 only on Day 7. Swapping them keeps both on time."
+  },
+  {
+    "id": "dec-102",
+    "time": {
+      "day": 4,
+      "minute": 62
+    },
+    "agent": "orders",
+    "summary": "Accepted ORD-21: 150 power supplies, due Day 8, worth 8,250 ₪.",
+    "reason": "The line has free capacity on Days 6 and 7 and all materials are in stock."
+  },
+  {
+    "id": "dec-101",
+    "time": {
+      "day": 4,
+      "minute": 20
+    },
+    "agent": "supervisor",
+    "summary": "Sided with Planning over Procurement: ORD-17 keeps its slot on the line.",
+    "reason": "Procurement wanted to wait 10 days for the cheap MCU delivery. That would cost the full 20% late penalty, 1,440 ₪. The 24 missing chips cost only 888 ₪ more at the broker."
+  },
+  {
+    "id": "dec-100",
+    "time": {
+      "day": 3,
+      "minute": 430
+    },
+    "agent": "orders",
+    "summary": "Told the customer that ORD-17 will ship late.",
+    "reason": "The pnp-2 stop cost about two hours on the due day, and the last 24 boards are waiting for MCU chips. An honest new date is better than a silent miss."
+  },
+  {
+    "id": "dec-099",
+    "time": {
+      "day": 3,
+      "minute": 310
+    },
+    "agent": "maintenance",
+    "summary": "Repaired pnp-2 after a feeder jam. The machine was down for 120 minutes.",
+    "reason": "A jammed feeder places parts in the wrong spot, so running on would only have produced scrap."
+  },
+  {
+    "id": "dec-098",
+    "time": {
+      "day": 3,
+      "minute": 192
+    },
+    "agent": "planning",
+    "summary": "Sent all boards through pnp-1 while pnp-2 was down.",
+    "reason": "Half speed is better than a full stop. Boards for ORD-17 went first because it was due the same day."
+  },
+  {
+    "id": "dec-097",
+    "time": {
+      "day": 3,
+      "minute": 150
+    },
+    "agent": "procurement",
+    "summary": "Ordered 40,000 passive components from passives-il for 800 ₪.",
+    "reason": "Free stock fell below the reorder point of 20,000. Delivery takes 3 days."
+  },
+  {
+    "id": "dec-096",
+    "time": {
+      "day": 3,
+      "minute": 40
+    },
+    "agent": "orders",
+    "summary": "Proposed Day 7 instead of Day 6 for ORD-20 (180 dev boards). The customer agreed.",
+    "reason": "The pick & place machines were fully booked on Day 6. One day later keeps every other order on time."
+  },
+  {
+    "id": "dec-095",
+    "time": {
+      "day": 2,
+      "minute": 400
+    },
+    "agent": "procurement",
+    "summary": "Ordered 300 dev board PCBs from pcbfab for 2,400 ₪.",
+    "reason": "Three open orders use this PCB and stock would run out on Day 7. Delivery takes 6 days."
+  },
+  {
+    "id": "dec-094",
+    "time": {
+      "day": 2,
+      "minute": 220
+    },
+    "agent": "supervisor",
+    "summary": "Sided with Maintenance over Planning: pnp-1 gets its 30-minute service tonight.",
+    "reason": "Planning wanted to skip the service to catch up. A breakdown during ORD-19 would cost far more than 30 minutes."
+  },
+  {
+    "id": "dec-093",
+    "time": {
+      "day": 2,
+      "minute": 90
+    },
+    "agent": "orders",
+    "summary": "Rejected a request for 500 sensor modules due on Day 4.",
+    "reason": "The line was full until Day 5 and there were not enough sensor chips in stock or on the way."
+  }
+]

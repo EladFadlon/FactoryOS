@@ -1,0 +1,27 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.id,
+.amount {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+}
+
+.amount {
+  margin-left: auto;
+}

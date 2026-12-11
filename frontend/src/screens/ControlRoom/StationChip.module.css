@@ -1,0 +1,169 @@
+/* Each state sets two variables; the rules below use them. */
+.working {
+  --state-color: var(--color-working);
+  --state-soft: var(--color-working-soft);
+}
+
+.waiting {
+  --state-color: var(--color-waiting);
+  --state-soft: var(--color-waiting-soft);
+}
+
+.down {
+  --state-color: var(--color-down);
+  --state-soft: var(--color-down-soft);
+}
+
+.chip {
+  cursor: pointer;
+  outline: none; /* the selection ring below shows keyboard focus instead */
+}
+
+/* The blue outline around the selected (or keyboard-focused) chip. */
+.selectionRing {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.selected .selectionRing,
+.chip:focus-visible .selectionRing {
+  opacity: 1;
+}
+
+/* A red ring that keeps expanding and fading while a station is down. */
+.alarm {
+  fill: none;
+  stroke: var(--color-down);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: alarm 1.5s ease-out infinite;
+}
+
+.pins {
+  stroke: var(--color-pin);
+  stroke-width: 7;
+  stroke-dasharray: 5 9;
+}
+
+.body {
+  fill: var(--color-surface);
+  stroke: var(--state-color);
+  stroke-width: 1.25;
+  transition:
+    fill 300ms ease,
+    stroke 300ms ease;
+}
+
+.chip:hover .body {
+  stroke-width: 2.25;
+}
+
+.down .body {
+  fill: var(--color-down-soft);
+  stroke-width: 2.25;
+}
+
+.header {
+  fill: var(--state-soft);
+  transition: fill 300ms ease;
+}
+
+.led {
+  fill: var(--state-color);
+}
+
+.ledHalo {
+  fill: var(--state-color);
+  opacity: 0.22;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.working .ledHalo {
+  animation: halo 2.2s ease-in-out infinite;
+}
+
+.down .ledHalo {
+  animation: halo 0.8s ease-in-out infinite;
+}
+
+.state {
+  font: var(--font-label);
+  font-size: 11.5px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  fill: var(--state-color);
+}
+
+.id {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  fill: var(--color-text);
+}
+
+.label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  fill: var(--color-text-muted);
+}
+
+.divider {
+  stroke: var(--color-border);
+}
+
+.value {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 500;
+  fill: var(--color-text);
+}
+
+.barTrack {
+  fill: var(--color-border);
+}
+
+.barFill {
+  fill: var(--state-color);
+}
+
+.tag {
+  fill: var(--color-inverse);
+}
+
+.tagText {
+  font: var(--font-label);
+  font-size: 10.5px;
+  letter-spacing: var(--tracking-label);
+  fill: var(--color-on-inverse);
+}
+
+@keyframes alarm {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes halo {
+  50% {
+    opacity: 0.04;
+    transform: scale(0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alarm,
+  .ledHalo {
+    animation: none;
+  }
+}

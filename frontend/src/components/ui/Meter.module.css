@@ -1,0 +1,45 @@
+/* Each tone sets the fill color and a lighter track of the same color family. */
+.accent {
+  --meter-fill: var(--color-accent);
+  --meter-track: var(--color-accent-soft);
+}
+
+.good {
+  --meter-fill: var(--color-working);
+  --meter-track: var(--color-working-soft);
+}
+
+.warning {
+  --meter-fill: var(--color-waiting);
+  --meter-track: var(--color-waiting-soft);
+}
+
+.bad {
+  --meter-fill: var(--color-down);
+  --meter-track: var(--color-down-soft);
+}
+
+.track {
+  position: relative;
+  display: block;
+  height: 6px;
+  min-width: 96px;
+  background: var(--meter-track);
+  border-radius: 3px;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--meter-fill);
+  border-radius: 3px;
+  transition: width 400ms ease;
+}
+
+.marker {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--color-text);
+}

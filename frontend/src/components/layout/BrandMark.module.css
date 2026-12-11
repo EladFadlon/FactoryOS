@@ -1,0 +1,20 @@
+.mark {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.pins {
+  fill: none;
+  stroke: var(--color-pin);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.body {
+  fill: var(--color-inverse);
+}
+
+.core {
+  fill: var(--color-accent);
+}

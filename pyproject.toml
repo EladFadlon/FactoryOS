@@ -1,0 +1,40 @@
+[project]
+name = "factoryos"
+version = "0.1.0"
+description = "A simulated PCB assembly factory run by AI agents"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "simpy",
+    "pyyaml",
+    "langgraph",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.uv]
+# This repo is a workspace of folders (simulation/, backend/, agents/), not an
+# installable package: uv only creates .venv and installs the dependencies.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["simulation/tests", "backend/tests", "agents/tests"]
+# Make `import factoryos_sim` / `import factoryos_agents` / `import app` work in tests.
+pythonpath = ["simulation", "agents", "backend"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+# simulation/playground/ holds my learning scripts (SimPy / LangGraph tutorials).
+# They are kept exactly as written during each session, so they are not linted.
+# Everything else (factoryos_sim, backend, agents, tests) is checked.
+extend-exclude = ["simulation/playground"]
+
+[tool.ruff.lint]
+# E/W = pycodestyle style, F = pyflakes (unused imports, undefined names),
+# I = import order, B = bugbear (likely bugs), UP = modern Python syntax.
+select = ["E", "F", "W", "I", "B", "UP"]

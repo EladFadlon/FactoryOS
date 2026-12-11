@@ -1,0 +1,15 @@
+/* A conveyor is drawn as two strokes on top of each other: a dark edge and a
+   lighter belt inside it. Shared by the main routes and the rework loop. */
+.edge {
+  fill: none;
+  stroke: var(--color-trace-edge);
+  stroke-width: 11;
+  stroke-linejoin: round;
+}
+
+.belt {
+  fill: none;
+  stroke: var(--color-trace);
+  stroke-width: 8;
+  stroke-linejoin: round;
+}

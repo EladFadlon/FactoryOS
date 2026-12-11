@@ -1,0 +1,111 @@
+{
+  "chip_shortage": {
+    "stationPatches": [],
+    "decisions": [
+      {
+        "agent": "planning",
+        "summary": "Paused the start of ORD-22 (dev boards) until MCU chips are confirmed.",
+        "reason": "Starting boards that cannot be finished would block the pick & place machines for other orders."
+      },
+      {
+        "agent": "procurement",
+        "summary": "chipdist cut its chip allocation by 70%. Requested 400 MCU chips from chipbroker for 22,000 ₪ and sent it to the manager for approval.",
+        "reason": "The broker delivers in 2 days instead of 10, at about 3× the price. The purchase is above the 20,000 ₪ limit, so the manager must approve it."
+      }
+    ],
+    "orders": [],
+    "purchases": [
+      {
+        "id": "PO-204",
+        "materialId": "mcu",
+        "supplierId": "chipdist",
+        "quantity": 150,
+        "costIls": 2700,
+        "arrivalDay": 14,
+        "status": "in_transit",
+        "reason": "Free MCU stock is below the reorder point of 100. chipdist cut this delivery from 500 to 150 chips."
+      },
+      {
+        "id": "PO-206",
+        "materialId": "mcu",
+        "supplierId": "chipbroker",
+        "quantity": 400,
+        "costIls": 22000,
+        "arrivalDay": 6,
+        "status": "awaiting_approval",
+        "reason": "chipdist cut its chip deliveries by 70%. Without these chips ORD-20 and ORD-22 cannot start on time."
+      }
+    ]
+  },
+  "oven_failure": {
+    "stationPatches": [
+      {
+        "id": "reflow-1",
+        "state": "down",
+        "queueLength": 9
+      },
+      {
+        "id": "aoi-1",
+        "state": "waiting"
+      },
+      {
+        "id": "test-1",
+        "state": "waiting"
+      }
+    ],
+    "decisions": [
+      {
+        "agent": "planning",
+        "summary": "Re-planned today: ORD-19 goes first when the oven is back; ORD-18 starts half a day later.",
+        "reason": "ORD-19 is due tomorrow and already at risk. ORD-18 is due on Day 7 and can lose half a day without being late."
+      },
+      {
+        "agent": "maintenance",
+        "summary": "reflow-1 stopped with a heater fault. Repair started and should take about 180 minutes.",
+        "reason": "The oven is the only one on the line, so nothing can pass until it is fixed. Repairing now is faster than waiting for the next planned stop."
+      }
+    ],
+    "orders": [],
+    "purchases": []
+  },
+  "rush_order": {
+    "stationPatches": [
+      {
+        "id": "printer-1",
+        "queueLength": 5
+      },
+      {
+        "id": "pnp-1",
+        "queueLength": 14
+      },
+      {
+        "id": "pnp-2",
+        "queueLength": 12
+      }
+    ],
+    "decisions": [
+      {
+        "agent": "planning",
+        "summary": "Put ORD-31 first on pnp-1 and pnp-2; ORD-20 moves back by one day.",
+        "reason": "ORD-20 has two days of slack before its due date, so it can wait without a penalty."
+      },
+      {
+        "agent": "orders",
+        "summary": "Accepted rush order ORD-31: 400 dev boards due in 3 days, worth 24,000 ₪.",
+        "reason": "The order is large and profitable, and the line can fit it if one other order is delayed."
+      }
+    ],
+    "orders": [
+      {
+        "id": "ORD-31",
+        "productId": "dev_board",
+        "quantity": 400,
+        "completedQuantity": 0,
+        "dueDay": 7,
+        "status": "at_risk",
+        "valueIls": 24000
+      }
+    ],
+    "purchases": []
+  }
+}

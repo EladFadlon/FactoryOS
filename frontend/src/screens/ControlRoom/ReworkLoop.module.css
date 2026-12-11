@@ -1,0 +1,9 @@
+.arrow {
+  fill: var(--color-text-muted);
+}
+
+.label {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  fill: var(--color-text-muted);
+}

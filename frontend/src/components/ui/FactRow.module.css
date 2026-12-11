@@ -1,0 +1,12 @@
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+/* On the page background the tiles are white cards instead of grey tiles. */
+.row > div {
+  background: var(--color-surface);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+}

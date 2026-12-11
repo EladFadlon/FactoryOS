@@ -1,0 +1,79 @@
+/*
+ * The look of the whole dashboard lives in this file.
+ * Components never write a color, font or spacing value directly; they use
+ * these variables, e.g. `color: var(--color-text)`. Change a value here and
+ * every screen follows.
+ */
+:root {
+  /* Surfaces and text */
+  --color-bg: #f3f5f8;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #eef1f5;
+  --color-border: #e1e5eb;
+  --color-border-strong: #b4bdc9;
+  --color-text: #18212d;
+  --color-text-muted: #5a6676;
+  --color-inverse: #18212d; /* dark blocks: active nav item, tags, tooltips */
+  --color-on-inverse: #ffffff;
+
+  /* The one accent color: links, focus, selection, moving boards, chart lines */
+  --color-accent: #1a56c4;
+  --color-accent-soft: #e7eefc;
+  --color-on-accent: #ffffff;
+
+  /* State colors. Used ONLY to show state: working / waiting / down, good / bad. */
+  --color-working: #17783d;
+  --color-working-soft: #e3f4e8;
+  --color-waiting: #8f5f00;
+  --color-waiting-soft: #fdf1cf;
+  --color-down: #c62828;
+  --color-down-strong: #a31f1f;
+  --color-down-soft: #fde8e6;
+
+  /* The line schematic (drawn like a circuit board) */
+  --color-board: #f8fafc;
+  --color-trace-edge: #a9b3c1;
+  --color-trace: #e7ebf0;
+  --color-pin: #9aa5b4;
+  --color-grid-dot: #dce1e8;
+
+  /* Charts */
+  --color-chart-series: var(--color-accent);
+  --color-chart-baseline: #7a8696; /* the grey comparison series */
+  --color-chart-grid: #e6e9ee;
+
+  /* Fonts: condensed sans for text, mono for ids and numbers */
+  --font-ui: 'Barlow Semi Condensed', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-size-xs: 0.75rem; /* 12px */
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-md: 1.0625rem; /* 17px, body text */
+  --font-size-lg: 1.25rem; /* 20px */
+  --font-size-xl: 1.75rem; /* 28px, screen titles */
+  /* Small upper-case labels, like the labels on an instrument panel.
+     Use together: font: var(--font-label); letter-spacing: var(--tracking-label); text-transform: uppercase; */
+  --font-label: 600 0.72rem/1.3 var(--font-ui);
+  --tracking-label: 0.08em;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Shapes, depth and motion */
+  --radius: 4px;
+  --border: 1px solid var(--color-border);
+  --shadow-sm: 0 1px 2px rgb(24 33 45 / 6%);
+  --shadow-md: 0 4px 14px rgb(24 33 45 / 10%);
+  --shadow-lg: 0 14px 36px rgb(24 33 45 / 18%);
+  --transition: 160ms ease;
+
+  /* Layout */
+  --sidebar-width: 224px;
+  --content-max-width: 1320px;
+  --z-header: 20;
+  --z-popover: 30;
+}

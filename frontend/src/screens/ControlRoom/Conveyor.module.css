@@ -1,0 +1,26 @@
+.junction {
+  fill: var(--color-surface);
+  stroke: var(--color-trace-edge);
+  stroke-width: 2.5;
+}
+
+.pulse {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 13;
+  opacity: 0.55;
+  animation: pulse-flow 1s linear infinite;
+}
+
+@keyframes pulse-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}
