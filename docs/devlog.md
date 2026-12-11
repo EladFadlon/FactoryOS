@@ -44,3 +44,8 @@ End every session with three lines: what I did, where I stopped, the next step.
 - Did: Gemini key in .env (gitignored); first LLM call (04_hello_llm); 03_first_graph is now check_capacity → decide → route → accept/escalate, where code computes the shortfall and the LLM decides by an explicit rule with structured output (decision + reason); rule-based fallback when the LLM fails.
 - Learned: pin cryptography<49 on Intel Mac; always set timeouts on LLM calls; 4xx vs 5xx; Literal + with_structured_output; read tracebacks bottom-up; code computes, the LLM only decides.
 - Next: close Phase 0, start Phase 1.
+
+## 11-12-2026 (session 7)
+- Did: extracted the order rule into agents/factoryos_agents/order_rules.py (decide_by_rule), used as the LLM fallback and the future baseline; first pytest tests; merged fable-scaffolding (React dashboard on mock data, pyproject + uv, ruff, frontend CI job) — removed conftest.py and pytest.ini so there is one config and no silent "no tests" pass. CI green in both jobs.
+- Learned: assert is a keyword — assert(x, y) is a tuple and always passes; break a test on purpose to prove it can fail; PYTHONPATH ≈ Java classpath; merge conflicts (ours vs theirs); ruff and line breaks inside brackets.
+- Next: Student Pack, then Phase 1 — data model (product, BOM, machine, material, order).
