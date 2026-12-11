@@ -40,7 +40,7 @@ End every session with three lines: what I did, where I stopped, the next step.
 - Decided: KPIs = on-time % + profit; money model, warehouse, 6 dashboard screens, crisis button, agents vs. baseline comparison.
 - Next: Gemini API key, then LLM decision in 03_first_graph.
 
-## 02-12-2026
-- Did: Gemini key in .env (gitignored); first LLM call (04_hello_llm); 03_first_graph is now check_capacity → decide → route → accept/escalate, where code computes the shortfall and the LLM decides by an explicit rule with structured output (decision + reason).
+## 02-12-2026 (session 6)
+- Did: Gemini key in .env (gitignored); first LLM call (04_hello_llm); 03_first_graph is now check_capacity → decide → route → accept/escalate, where code computes the shortfall and the LLM decides by an explicit rule with structured output (decision + reason); rule-based fallback when the LLM fails.
 - Learned: pin cryptography<49 on Intel Mac; always set timeouts on LLM calls; 4xx vs 5xx; Literal + with_structured_output; read tracebacks bottom-up; code computes, the LLM only decides.
-- Next: fallback when the LLM call fails (503/timeout → rule-based decision), then close Phase 0 and start Phase 1.
+- Next: close Phase 0, start Phase 1.

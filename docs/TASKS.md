@@ -8,7 +8,7 @@ Pick ONE unchecked item per 60–90 min session.
 - [x] Install Docker, Python 3.12, Node 22, uv
 - [x] SimPy tutorial (2h)
 - [x] LangGraph quickstart (3h)
-- [ ] Gemini key (AI Studio) + OpenRouter key
+- [x] Gemini key (AI Studio) - OpenRouter key postponed to Phase 3
 
 ## Phase 1 — Simulation core (Nov 23 – Jan 3)
 - [ ] Data model: product, BOM, machine, material, order
